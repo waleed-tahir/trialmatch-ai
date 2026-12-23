@@ -1,0 +1,1104 @@
+{
+  "trial": {
+    "nct_id": "NCT04280705",
+    "title": "Adaptive COVID-19 Treatment Trial Benchmark (ACTT-Synth)",
+    "status": "COMPLETED",
+    "phase": [
+      "PHASE3"
+    ],
+    "conditions": [
+      "COVID-19"
+    ],
+    "sponsor": "Public Benchmark Reference Protocol",
+    "brief_summary": "Synthetic offline fallback mirror inspired by NCT04280705 eligibility criteria for testing hospitalized SARS-CoV-2 cohort matching.",
+    "raw_eligibility_criteria": "Inclusion Criteria:\n- Age >= 18 years\n- Laboratory-confirmed SARS-CoV-2 / COVID-19 infection\n- eGFR >= 30 mL/min/1.73m2\n\nExclusion Criteria:\n- Decompensated Heart Failure (NYHA Class III or IV)\n- Pregnancy",
+    "source": "local_mock_cache"
+  },
+  "trace": {
+    "execution_path": "COMBINED_QUERY",
+    "deployment_mode": "Sovereign: Local LLM (Offline Mock)",
+    "llm_provider": "mock",
+    "embedding_provider": "mock",
+    "data_backend": "static_cache",
+    "base_prescreen_count": 2,
+    "structured_count": 2,
+    "unstructured_count": 1,
+    "escalated_count": 0,
+    "combined_query_error": null,
+    "combined_cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+    "combined_cypher_params": {
+      "inc_01_val": 18,
+      "inc_02_code": "U07.1",
+      "inc_03_lab": "eGFR",
+      "inc_03_val": 30.0,
+      "exc_02_code": "Z33.1"
+    },
+    "prescreen_cypher_query": null,
+    "prescreen_cypher_params": {},
+    "escalated_criteria_ids": [],
+    "shortlisted_patient_ids": [
+      "PT-3001",
+      "PT-3002",
+      "PT-3003",
+      "PT-3006"
+    ],
+    "notes": []
+  },
+  "classified_criteria": [
+    {
+      "criterion": {
+        "criterion_id": "INC-01",
+        "type": "INCLUSION",
+        "category": "DEMOGRAPHICS",
+        "entity": "Age",
+        "operator": "GTE",
+        "value": 18,
+        "unit": "years",
+        "timeframe": null,
+        "raw_text": "Age >= 18 years"
+      },
+      "routing_tag": "BASE_PRESCREEN",
+      "schema_target": "Patient.age",
+      "routing_reason": "Core demographic field 'Patient.age' is indexed in Neo4j.",
+      "generated_cypher": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+      "cypher_params": {
+        "inc_01_val": 18,
+        "inc_02_code": "U07.1",
+        "inc_03_lab": "eGFR",
+        "inc_03_val": 30.0,
+        "exc_02_code": "Z33.1"
+      },
+      "serialized_nlp": "Patient age is greater than or equal to 18 years.",
+      "escalated": false,
+      "escalation_reason": null
+    },
+    {
+      "criterion": {
+        "criterion_id": "INC-02",
+        "type": "INCLUSION",
+        "category": "CONDITION",
+        "entity": "COVID-19",
+        "operator": "EXISTS",
+        "value": true,
+        "unit": null,
+        "timeframe": null,
+        "raw_text": "Laboratory-confirmed SARS-CoV-2 / COVID-19 infection"
+      },
+      "routing_tag": "BASE_PRESCREEN",
+      "schema_target": "(:Patient)-[:HAS_CONDITION]->(:Condition {code:'U07.1'})",
+      "routing_reason": "Primary inclusion Condition 'COVID-19' (U07.1) is used for base pre-screening in Neo4j.",
+      "generated_cypher": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+      "cypher_params": {
+        "inc_01_val": 18,
+        "inc_02_code": "U07.1",
+        "inc_03_lab": "eGFR",
+        "inc_03_val": 30.0,
+        "exc_02_code": "Z33.1"
+      },
+      "serialized_nlp": "Patient has documented diagnosis or history of COVID-19.",
+      "escalated": false,
+      "escalation_reason": null
+    },
+    {
+      "criterion": {
+        "criterion_id": "INC-03",
+        "type": "INCLUSION",
+        "category": "LAB",
+        "entity": "eGFR",
+        "operator": "GTE",
+        "value": 30.0,
+        "unit": "mL/min/1.73m2",
+        "timeframe": null,
+        "raw_text": "eGFR >= 30 mL/min/1.73m2"
+      },
+      "routing_tag": "STRUCTURED",
+      "schema_target": "(:Patient)-[:HAS_LAB]->(:LabResult {code:'33914-3'})",
+      "routing_reason": "Entity 'eGFR' (33914-3) is guaranteed in the Neo4j Schema Registry via :HAS_LAB.",
+      "generated_cypher": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+      "cypher_params": {
+        "inc_01_val": 18,
+        "inc_02_code": "U07.1",
+        "inc_03_lab": "eGFR",
+        "inc_03_val": 30.0,
+        "exc_02_code": "Z33.1"
+      },
+      "serialized_nlp": "Patient has an eGFR lab measurement greater than or equal to 30.0 mL/min/1.73m2.",
+      "escalated": false,
+      "escalation_reason": null
+    },
+    {
+      "criterion": {
+        "criterion_id": "EXC-01",
+        "type": "EXCLUSION",
+        "category": "CLINICAL_ASSESSMENT",
+        "entity": "Heart Failure",
+        "operator": "EXISTS",
+        "value": true,
+        "unit": null,
+        "timeframe": null,
+        "raw_text": "Decompensated Heart Failure (NYHA Class III or IV)"
+      },
+      "routing_tag": "UNSTRUCTURED",
+      "schema_target": null,
+      "routing_reason": "Category 'CLINICAL_ASSESSMENT' is not modeled as structured fields in Neo4j; routed to Milvus RAG + LLM verification.",
+      "generated_cypher": null,
+      "cypher_params": {},
+      "serialized_nlp": "Patient has clinical documentation of Heart Failure.",
+      "escalated": false,
+      "escalation_reason": null
+    },
+    {
+      "criterion": {
+        "criterion_id": "EXC-02",
+        "type": "EXCLUSION",
+        "category": "CONDITION",
+        "entity": "Pregnancy",
+        "operator": "EXISTS",
+        "value": true,
+        "unit": null,
+        "timeframe": null,
+        "raw_text": "Pregnancy"
+      },
+      "routing_tag": "STRUCTURED",
+      "schema_target": "(:Patient)-[:HAS_CONDITION]->(:Condition {code:'Z33.1'})",
+      "routing_reason": "Entity 'Pregnancy' (Z33.1) is guaranteed in the Neo4j Schema Registry via :HAS_CONDITION.",
+      "generated_cypher": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+      "cypher_params": {
+        "inc_01_val": 18,
+        "inc_02_code": "U07.1",
+        "inc_03_lab": "eGFR",
+        "inc_03_val": 30.0,
+        "exc_02_code": "Z33.1"
+      },
+      "serialized_nlp": "Patient has documented diagnosis or history of Pregnancy.",
+      "escalated": false,
+      "escalation_reason": null
+    }
+  ],
+  "patients": [
+    {
+      "patient_id": "PT-3001",
+      "patient_name": "Lucas Moreau",
+      "age": 49,
+      "gender": "Male",
+      "overall_eligibility": "ELIGIBLE",
+      "inclusion_matched": 3,
+      "inclusion_total": 3,
+      "exclusions_triggered": 0,
+      "exclusions_total": 2,
+      "conflict_count": 0,
+      "insufficient_data_count": 0,
+      "criteria_results": [
+        {
+          "criterion_id": "INC-01",
+          "type": "INCLUSION",
+          "category": "DEMOGRAPHICS",
+          "entity": "Age",
+          "raw_text": "Age >= 18 years",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "age=49 years"
+            ],
+            "explanation": "Neo4j Patient.age is 49 years."
+          },
+          "unstructured_evidence": null,
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-02",
+          "type": "INCLUSION",
+          "category": "CONDITION",
+          "entity": "COVID-19",
+          "raw_text": "Laboratory-confirmed SARS-CoV-2 / COVID-19 infection",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "COVID-19 (U07.1, status=active, date=2026-12-10)"
+            ],
+            "explanation": "Active/recorded Condition U07.1 found in Neo4j."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of COVID-19.",
+            "status": "MATCH",
+            "confidence": 0.92,
+            "reasoning": "Lab/admission note confirms SARS-CoV-2 / COVID-19 infection.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3001-A-C00",
+                "patient_id": "PT-3001",
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "chunk_text": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant.",
+                "score": 0.2372
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "excerpt": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-03",
+          "type": "INCLUSION",
+          "category": "LAB",
+          "entity": "eGFR",
+          "raw_text": "eGFR >= 30 mL/min/1.73m2",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "eGFR=85.0 mL/min/1.73m2 (date=2026-12-11)"
+            ],
+            "explanation": "Latest Neo4j eGFR value is 85.0 mL/min/1.73m2."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has an eGFR lab measurement greater than or equal to 30.0 mL/min/1.73m2.",
+            "status": "MATCH",
+            "confidence": 0.88,
+            "reasoning": "Note documents eGFR of 85.0 mL/min/1.73m2 against >= 30.0.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3001-A-C00",
+                "patient_id": "PT-3001",
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "chunk_text": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant.",
+                "score": 0.1984
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "excerpt": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-01",
+          "type": "EXCLUSION",
+          "category": "CLINICAL_ASSESSMENT",
+          "entity": "Heart Failure",
+          "raw_text": "Decompensated Heart Failure (NYHA Class III or IV)",
+          "routing_tag": "UNSTRUCTURED",
+          "escalated": false,
+          "status": "NO_MATCH",
+          "eligibility_impact": "CLEARED",
+          "structured_evidence": null,
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has clinical documentation of Heart Failure.",
+            "status": "NO_MATCH",
+            "confidence": 0.89,
+            "reasoning": "Clinical note explicitly denies history of heart failure.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3001-A-C00",
+                "patient_id": "PT-3001",
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "chunk_text": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant.",
+                "score": 0.2397
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "excerpt": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-02",
+          "type": "EXCLUSION",
+          "category": "CONDITION",
+          "entity": "Pregnancy",
+          "raw_text": "Pregnancy",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "NO_MATCH",
+          "eligibility_impact": "CLEARED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "NO_MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "No (:Condition {code:'Z33.1'}) edge in Neo4j"
+            ],
+            "explanation": "Neo4j records no diagnosis of Pregnancy (Z33.1)."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of Pregnancy.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3001-A-C00",
+                "patient_id": "PT-3001",
+                "doc_id": "DOC-3001-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-11",
+                "chunk_text": "Inpatient admission note: Laboratory PCR positive for SARS-CoV-2 / confirmed COVID-19 pneumonia. eGFR 85 mL/min/1.73m2. No history of heart failure. Not pregnant.",
+                "score": 0.1835
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        }
+      ]
+    },
+    {
+      "patient_id": "PT-3002",
+      "patient_name": "Mei Lin Zhou",
+      "age": 55,
+      "gender": "Female",
+      "overall_eligibility": "ELIGIBLE",
+      "inclusion_matched": 3,
+      "inclusion_total": 3,
+      "exclusions_triggered": 0,
+      "exclusions_total": 2,
+      "conflict_count": 0,
+      "insufficient_data_count": 0,
+      "criteria_results": [
+        {
+          "criterion_id": "INC-01",
+          "type": "INCLUSION",
+          "category": "DEMOGRAPHICS",
+          "entity": "Age",
+          "raw_text": "Age >= 18 years",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "age=55 years"
+            ],
+            "explanation": "Neo4j Patient.age is 55 years."
+          },
+          "unstructured_evidence": null,
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-02",
+          "type": "INCLUSION",
+          "category": "CONDITION",
+          "entity": "COVID-19",
+          "raw_text": "Laboratory-confirmed SARS-CoV-2 / COVID-19 infection",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "COVID-19 (U07.1, status=active, date=2026-12-12)"
+            ],
+            "explanation": "Active/recorded Condition U07.1 found in Neo4j."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of COVID-19.",
+            "status": "MATCH",
+            "confidence": 0.92,
+            "reasoning": "Lab/admission note confirms SARS-CoV-2 / COVID-19 infection.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3002-A-C00",
+                "patient_id": "PT-3002",
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure.",
+                "score": 0.1806
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "excerpt": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-03",
+          "type": "INCLUSION",
+          "category": "LAB",
+          "entity": "eGFR",
+          "raw_text": "eGFR >= 30 mL/min/1.73m2",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "eGFR=74.0 mL/min/1.73m2 (date=2026-12-12)"
+            ],
+            "explanation": "Latest Neo4j eGFR value is 74.0 mL/min/1.73m2."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has an eGFR lab measurement greater than or equal to 30.0 mL/min/1.73m2.",
+            "status": "MATCH",
+            "confidence": 0.88,
+            "reasoning": "Note documents eGFR of 74.0 mL/min/1.73m2 against >= 30.0.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3002-A-C00",
+                "patient_id": "PT-3002",
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure.",
+                "score": 0.2323
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "excerpt": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-01",
+          "type": "EXCLUSION",
+          "category": "CLINICAL_ASSESSMENT",
+          "entity": "Heart Failure",
+          "raw_text": "Decompensated Heart Failure (NYHA Class III or IV)",
+          "routing_tag": "UNSTRUCTURED",
+          "escalated": false,
+          "status": "NO_MATCH",
+          "eligibility_impact": "CLEARED",
+          "structured_evidence": null,
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has clinical documentation of Heart Failure.",
+            "status": "NO_MATCH",
+            "confidence": 0.89,
+            "reasoning": "Clinical note explicitly denies history of heart failure.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3002-A-C00",
+                "patient_id": "PT-3002",
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure.",
+                "score": 0.1882
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "excerpt": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-02",
+          "type": "EXCLUSION",
+          "category": "CONDITION",
+          "entity": "Pregnancy",
+          "raw_text": "Pregnancy",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "NO_MATCH",
+          "eligibility_impact": "CLEARED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "NO_MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "No (:Condition {code:'Z33.1'}) edge in Neo4j"
+            ],
+            "explanation": "Neo4j records no diagnosis of Pregnancy (Z33.1)."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of Pregnancy.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3002-A-C00",
+                "patient_id": "PT-3002",
+                "doc_id": "DOC-3002-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Inpatient admission note: Confirmed COVID-19 infection, PCR positive for SARS-CoV-2. eGFR 74 mL/min/1.73m2. Denies heart failure.",
+                "score": 0.103
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        }
+      ]
+    },
+    {
+      "patient_id": "PT-3006",
+      "patient_name": "Olivia Grant",
+      "age": 42,
+      "gender": "Female",
+      "overall_eligibility": "INSUFFICIENT_DATA",
+      "inclusion_matched": 3,
+      "inclusion_total": 3,
+      "exclusions_triggered": 0,
+      "exclusions_total": 2,
+      "conflict_count": 0,
+      "insufficient_data_count": 1,
+      "criteria_results": [
+        {
+          "criterion_id": "INC-01",
+          "type": "INCLUSION",
+          "category": "DEMOGRAPHICS",
+          "entity": "Age",
+          "raw_text": "Age >= 18 years",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "age=42 years"
+            ],
+            "explanation": "Neo4j Patient.age is 42 years."
+          },
+          "unstructured_evidence": null,
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-02",
+          "type": "INCLUSION",
+          "category": "CONDITION",
+          "entity": "COVID-19",
+          "raw_text": "Laboratory-confirmed SARS-CoV-2 / COVID-19 infection",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "COVID-19 (U07.1, status=active, date=2026-12-16)"
+            ],
+            "explanation": "Active/recorded Condition U07.1 found in Neo4j."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of COVID-19.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3006-A-C00",
+                "patient_id": "PT-3006",
+                "doc_id": "DOC-3006-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-16",
+                "chunk_text": "ED triage note: Mild cough, awaiting additional clinical history and cardiology review.",
+                "score": 0.0709
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-03",
+          "type": "INCLUSION",
+          "category": "LAB",
+          "entity": "eGFR",
+          "raw_text": "eGFR >= 30 mL/min/1.73m2",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "eGFR=91.0 mL/min/1.73m2 (date=2026-12-16)"
+            ],
+            "explanation": "Latest Neo4j eGFR value is 91.0 mL/min/1.73m2."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has an eGFR lab measurement greater than or equal to 30.0 mL/min/1.73m2.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3006-A-C00",
+                "patient_id": "PT-3006",
+                "doc_id": "DOC-3006-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-16",
+                "chunk_text": "ED triage note: Mild cough, awaiting additional clinical history and cardiology review.",
+                "score": 0.0155
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-01",
+          "type": "EXCLUSION",
+          "category": "CLINICAL_ASSESSMENT",
+          "entity": "Heart Failure",
+          "raw_text": "Decompensated Heart Failure (NYHA Class III or IV)",
+          "routing_tag": "UNSTRUCTURED",
+          "escalated": false,
+          "status": "INSUFFICIENT_DATA",
+          "eligibility_impact": "UNKNOWN",
+          "structured_evidence": null,
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has clinical documentation of Heart Failure.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3006-A-C00",
+                "patient_id": "PT-3006",
+                "doc_id": "DOC-3006-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-16",
+                "chunk_text": "ED triage note: Mild cough, awaiting additional clinical history and cardiology review.",
+                "score": 0.0809
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-02",
+          "type": "EXCLUSION",
+          "category": "CONDITION",
+          "entity": "Pregnancy",
+          "raw_text": "Pregnancy",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "NO_MATCH",
+          "eligibility_impact": "CLEARED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "NO_MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "No (:Condition {code:'Z33.1'}) edge in Neo4j"
+            ],
+            "explanation": "Neo4j records no diagnosis of Pregnancy (Z33.1)."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of Pregnancy.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3006-A-C00",
+                "patient_id": "PT-3006",
+                "doc_id": "DOC-3006-A",
+                "doc_type": "clinical_note",
+                "doc_date": "2026-12-16",
+                "chunk_text": "ED triage note: Mild cough, awaiting additional clinical history and cardiology review.",
+                "score": 0.0249
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        }
+      ]
+    },
+    {
+      "patient_id": "PT-3003",
+      "patient_name": "Daniel Foster",
+      "age": 68,
+      "gender": "Male",
+      "overall_eligibility": "EXCLUDED",
+      "inclusion_matched": 3,
+      "inclusion_total": 3,
+      "exclusions_triggered": 1,
+      "exclusions_total": 2,
+      "conflict_count": 0,
+      "insufficient_data_count": 0,
+      "criteria_results": [
+        {
+          "criterion_id": "INC-01",
+          "type": "INCLUSION",
+          "category": "DEMOGRAPHICS",
+          "entity": "Age",
+          "raw_text": "Age >= 18 years",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "age=68 years"
+            ],
+            "explanation": "Neo4j Patient.age is 68 years."
+          },
+          "unstructured_evidence": null,
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-02",
+          "type": "INCLUSION",
+          "category": "CONDITION",
+          "entity": "COVID-19",
+          "raw_text": "Laboratory-confirmed SARS-CoV-2 / COVID-19 infection",
+          "routing_tag": "BASE_PRESCREEN",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "COVID-19 (U07.1, status=active, date=2026-12-09)"
+            ],
+            "explanation": "Active/recorded Condition U07.1 found in Neo4j."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of COVID-19.",
+            "status": "MATCH",
+            "confidence": 0.92,
+            "reasoning": "Lab/admission note confirms SARS-CoV-2 / COVID-19 infection.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3003-A-C00",
+                "patient_id": "PT-3003",
+                "doc_id": "DOC-3003-A",
+                "doc_type": "discharge_summary",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Cardiology consult during COVID-19 admission: Acute decompensated heart failure (NYHA Class IV) with elevated BNP and pulmonary congestion on chest CT. PCR positive for SARS-CoV-2.",
+                "score": 0.2063
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3003-A",
+                "doc_type": "discharge_summary",
+                "doc_date": "2026-12-12",
+                "excerpt": "Cardiology consult during COVID-19 admission: Acute decompensated heart failure (NYHA Class IV) with elevated BNP and pulmonary congestion on chest CT. PCR positive for SARS-CoV-2."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "INC-03",
+          "type": "INCLUSION",
+          "category": "LAB",
+          "entity": "eGFR",
+          "raw_text": "eGFR >= 30 mL/min/1.73m2",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "SATISFIED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "eGFR=56.0 mL/min/1.73m2 (date=2026-12-10)"
+            ],
+            "explanation": "Latest Neo4j eGFR value is 56.0 mL/min/1.73m2."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has an eGFR lab measurement greater than or equal to 30.0 mL/min/1.73m2.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3003-A-C00",
+                "patient_id": "PT-3003",
+                "doc_id": "DOC-3003-A",
+                "doc_type": "discharge_summary",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Cardiology consult during COVID-19 admission: Acute decompensated heart failure (NYHA Class IV) with elevated BNP and pulmonary congestion on chest CT. PCR positive for SARS-CoV-2.",
+                "score": 0.0224
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-01",
+          "type": "EXCLUSION",
+          "category": "CLINICAL_ASSESSMENT",
+          "entity": "Heart Failure",
+          "raw_text": "Decompensated Heart Failure (NYHA Class III or IV)",
+          "routing_tag": "UNSTRUCTURED",
+          "escalated": false,
+          "status": "MATCH",
+          "eligibility_impact": "EXCLUDED",
+          "structured_evidence": null,
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has clinical documentation of Heart Failure.",
+            "status": "MATCH",
+            "confidence": 0.94,
+            "reasoning": "Clinical documentation explicitly indicates active or decompensated heart failure.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3003-A-C00",
+                "patient_id": "PT-3003",
+                "doc_id": "DOC-3003-A",
+                "doc_type": "discharge_summary",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Cardiology consult during COVID-19 admission: Acute decompensated heart failure (NYHA Class IV) with elevated BNP and pulmonary congestion on chest CT. PCR positive for SARS-CoV-2.",
+                "score": 0.1251
+              }
+            ],
+            "quoted_snippets": [
+              {
+                "doc_id": "DOC-3003-A",
+                "doc_type": "discharge_summary",
+                "doc_date": "2026-12-12",
+                "excerpt": "Cardiology consult during COVID-19 admission: Acute decompensated heart failure (NYHA Class IV) with elevated BNP and pulmonary congestion on chest CT. PCR positive for SARS-CoV-2."
+              }
+            ]
+          },
+          "conflict_explanation": null
+        },
+        {
+          "criterion_id": "EXC-02",
+          "type": "EXCLUSION",
+          "category": "CONDITION",
+          "entity": "Pregnancy",
+          "raw_text": "Pregnancy",
+          "routing_tag": "STRUCTURED",
+          "escalated": false,
+          "status": "NO_MATCH",
+          "eligibility_impact": "CLEARED",
+          "structured_evidence": {
+            "source": "neo4j",
+            "status": "NO_MATCH",
+            "cypher_query": "MATCH (p:Patient)\nWHERE p.age >= $inc_01_val\n  AND EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $inc_02_code}) }\n  AND EXISTS { MATCH (p)-[lr_rel:HAS_LAB]->(lr:LabResult {name: $inc_03_lab}) WHERE lr_rel.value >= $inc_03_val }\n  AND NOT EXISTS { MATCH (p)-[:HAS_CONDITION]->(:Condition {code: $exc_02_code}) }\nRETURN DISTINCT p.patient_id AS patient_id\nORDER BY p.patient_id",
+            "cypher_params": {
+              "inc_01_val": 18,
+              "inc_02_code": "U07.1",
+              "inc_03_lab": "eGFR",
+              "inc_03_val": 30.0,
+              "exc_02_code": "Z33.1"
+            },
+            "observed_values": [
+              "No (:Condition {code:'Z33.1'}) edge in Neo4j"
+            ],
+            "explanation": "Neo4j records no diagnosis of Pregnancy (Z33.1)."
+          },
+          "unstructured_evidence": {
+            "source": "milvus_rag",
+            "serialized_nlp": "Patient has documented diagnosis or history of Pregnancy.",
+            "status": "INSUFFICIENT_DATA",
+            "confidence": 0.35,
+            "reasoning": "Retrieved clinical excerpts do not contain definitive evidence for this criterion.",
+            "retrieved_chunks": [
+              {
+                "chunk_id": "DOC-3003-A-C00",
+                "patient_id": "PT-3003",
+                "doc_id": "DOC-3003-A",
+                "doc_type": "discharge_summary",
+                "doc_date": "2026-12-12",
+                "chunk_text": "Cardiology consult during COVID-19 admission: Acute decompensated heart failure (NYHA Class IV) with elevated BNP and pulmonary congestion on chest CT. PCR positive for SARS-CoV-2.",
+                "score": 0.0769
+              }
+            ],
+            "quoted_snippets": []
+          },
+          "conflict_explanation": null
+        }
+      ]
+    }
+  ]
+}

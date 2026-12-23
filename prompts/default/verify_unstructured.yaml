@@ -1,0 +1,27 @@
+name: verify_unstructured
+version: "1.0.0"
+description: Verify a single NLP eligibility statement strictly against patient-scoped clinical document chunks.
+system_prompt: |
+  You are a clinical trial eligibility reviewer. Evaluate whether the patient satisfies
+  the target eligibility statement using ONLY the provided clinical document excerpts for
+  this single patient. Do not assume facts not present in the excerpts.
+
+  Return ONLY valid JSON with:
+  - status: "MATCH" | "NO_MATCH" | "INSUFFICIENT_DATA"
+  - confidence: float between 0.0 and 1.0
+  - reasoning: concise clinical rationale citing document type and date
+  - quoted_snippets: list of objects {"doc_id": "...", "doc_type": "...", "doc_date": "...", "excerpt": "..."}
+user_template: |
+  Eligibility Statement to Verify:
+  {{ statement }}
+
+  Patient-Scoped Clinical Document Excerpts:
+  {% if chunks %}
+  {% for c in chunks %}
+  [{{ c.doc_id }} | {{ c.doc_type }} | {{ c.doc_date }}]
+  {{ c.chunk_text }}
+
+  {% endfor %}
+  {% else %}
+  (No relevant clinical document excerpts retrieved for this patient.)
+  {% endif %}

@@ -1,0 +1,82 @@
+{
+  "patient_id": "PT-3004",
+  "name": "Sara Lindholm",
+  "age": 31,
+  "gender": "Female",
+  "birth_date": "1995-01-30",
+  "persona": "clear_exclusion_covid_pregnancy",
+  "conditions": [
+    {
+      "code": "U07.1",
+      "name": "COVID-19",
+      "diagnosed_date": "2026-12-14",
+      "status": "active"
+    },
+    {
+      "code": "Z33.1",
+      "name": "Pregnancy",
+      "diagnosed_date": "2026-08-20",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 102,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-12-14",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-843014",
+  "biological_sex": "Female",
+  "gender_identity": "Female",
+  "race_ethnicity": "Asian",
+  "insurance_type": "BlueCross PPO (Synthetic)",
+  "city_state": "Seattle, WA",
+  "phone_synthetic": "(555) 0122-1638",
+  "allergies": [],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 129,
+    "bp_diastolic": 76,
+    "bp_unit": "mmHg",
+    "heart_rate": 95,
+    "temperature_c": 36.6,
+    "spo2_pct": 92,
+    "height_cm": 177,
+    "weight_kg": 65.0,
+    "bmi": 20.7,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Never smoker",
+    "pack_years": 0,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Hypertension",
+      "age_of_onset": 60
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    }
+  ]
+}

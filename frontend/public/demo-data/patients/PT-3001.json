@@ -1,0 +1,88 @@
+{
+  "patient_id": "PT-3001",
+  "name": "Lucas Moreau",
+  "age": 49,
+  "gender": "Male",
+  "birth_date": "1977-03-14",
+  "persona": "clean_eligible_covid",
+  "conditions": [
+    {
+      "code": "U07.1",
+      "name": "COVID-19",
+      "diagnosed_date": "2026-12-10",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "code": "RX2284718",
+      "name": "Remdesivir",
+      "start_date": "2026-12-11",
+      "end_date": null,
+      "dosage": "100mg IV",
+      "status": "active",
+      "frequency": "Once daily (5-day course)",
+      "route": "IV Infusion",
+      "refills": 0
+    }
+  ],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 85,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-12-11",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-842603",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "White / Non-Hispanic",
+  "insurance_type": "UnitedHealth HMO (Synthetic)",
+  "city_state": "Boston, MA",
+  "phone_synthetic": "(555) 0119-1551",
+  "allergies": [],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 139,
+    "bp_diastolic": 89,
+    "bp_unit": "mmHg",
+    "heart_rate": 87,
+    "temperature_c": 37.0,
+    "spo2_pct": 95,
+    "height_cm": 168,
+    "weight_kg": 91.9,
+    "bmi": 32.6,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Never smoker",
+    "pack_years": 0,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Hypertension",
+      "age_of_onset": 60
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    }
+  ]
+}

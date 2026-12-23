@@ -1,0 +1,99 @@
+{
+  "patient_id": "PT-3003",
+  "name": "Daniel Foster",
+  "age": 68,
+  "gender": "Male",
+  "birth_date": "1958-08-03",
+  "persona": "conflict_heart_failure_covid",
+  "conditions": [
+    {
+      "code": "U07.1",
+      "name": "COVID-19",
+      "diagnosed_date": "2026-12-09",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 56,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-12-10",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "LOW"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-842877",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Hispanic or Latino",
+  "insurance_type": "Medicare Part B",
+  "city_state": "Austin, TX",
+  "phone_synthetic": "(555) 0121-1609",
+  "allergies": [
+    {
+      "code": "RX7980",
+      "substance": "Penicillin",
+      "category": "drug",
+      "reaction": "Urticaria / rash",
+      "severity": "moderate",
+      "status": "active"
+    },
+    {
+      "code": "RX5640",
+      "substance": "Ibuprofen (NSAID)",
+      "category": "drug",
+      "reaction": "GI upset / bronchospasm",
+      "severity": "moderate",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 114,
+    "bp_diastolic": 70,
+    "bp_unit": "mmHg",
+    "heart_rate": 67,
+    "temperature_c": 36.7,
+    "spo2_pct": 91,
+    "height_cm": 170,
+    "weight_kg": 86.7,
+    "bmi": 30.0,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Never smoker",
+    "pack_years": 0,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Hypertension",
+      "age_of_onset": 60
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

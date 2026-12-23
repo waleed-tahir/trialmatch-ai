@@ -1,0 +1,125 @@
+{
+  "patient_id": "PT-1006",
+  "name": "Omar Farooq",
+  "age": 52,
+  "gender": "Male",
+  "birth_date": "1974-01-19",
+  "persona": "structured_gap_fallback_t2dm",
+  "conditions": [
+    {
+      "code": "E11",
+      "name": "Type 2 Diabetes Mellitus",
+      "diagnosed_date": "2020-04-21",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "code": "RX6809",
+      "name": "Metformin",
+      "start_date": "2020-05-02",
+      "end_date": null,
+      "dosage": "750mg ER",
+      "status": "active",
+      "frequency": "Twice daily with meals",
+      "route": "Oral",
+      "refills": 3
+    }
+  ],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 76,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-11-29",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "2160-0",
+      "name": "Creatinine",
+      "value": 0.74,
+      "unit": "mg/dL",
+      "date": "2026-11-20",
+      "reference_range": "0.6 - 1.3 mg/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-840822",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Multiracial",
+  "insurance_type": "Medicare Part B",
+  "city_state": "Denver, CO",
+  "phone_synthetic": "(555) 0106-1174",
+  "allergies": [
+    {
+      "code": "RX7980",
+      "substance": "Penicillin",
+      "category": "drug",
+      "reaction": "Urticaria / rash",
+      "severity": "moderate",
+      "status": "active"
+    },
+    {
+      "code": "RX5640",
+      "substance": "Ibuprofen (NSAID)",
+      "category": "drug",
+      "reaction": "GI upset / bronchospasm",
+      "severity": "moderate",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 137,
+    "bp_diastolic": 86,
+    "bp_unit": "mmHg",
+    "heart_rate": 76,
+    "temperature_c": 36.9,
+    "spo2_pct": 96,
+    "height_cm": 174,
+    "weight_kg": 96.8,
+    "bmi": 32.0,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 15,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Mother",
+      "condition": "Type 2 Diabetes Mellitus",
+      "age_of_onset": 52
+    },
+    {
+      "relation": "Brother",
+      "condition": "Coronary Artery Disease",
+      "age_of_onset": 59
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

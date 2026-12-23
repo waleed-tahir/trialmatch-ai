@@ -1,0 +1,120 @@
+{
+  "patient_id": "PT-2005",
+  "name": "Amira Haddad",
+  "age": 62,
+  "gender": "Female",
+  "birth_date": "1964-09-05",
+  "persona": "structured_gap_fallback_nsclc",
+  "conditions": [
+    {
+      "code": "C34.9",
+      "name": "Non-Small Cell Lung Cancer",
+      "diagnosed_date": "2026-09-10",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [
+    {
+      "code": "751-8",
+      "name": "ANC",
+      "value": 2.6,
+      "unit": "x10^9/L",
+      "date": "2026-11-28",
+      "reference_range": "1.5 - 8.0 x10^9/L",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "777-3",
+      "name": "Platelets",
+      "value": 247,
+      "unit": "x10^9/L",
+      "date": "2026-11-28",
+      "reference_range": "150 - 400 x10^9/L",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "718-7",
+      "name": "Hemoglobin",
+      "value": 14.1,
+      "unit": "g/dL",
+      "date": "2026-11-28",
+      "reference_range": "12.0 - 16.5 g/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [
+    {
+      "code": "71250",
+      "name": "CT Chest",
+      "date": "2026-11-30"
+    }
+  ],
+  "mrn": "MRN-842329",
+  "biological_sex": "Female",
+  "gender_identity": "Female",
+  "race_ethnicity": "Middle Eastern / North African",
+  "insurance_type": "BlueCross PPO (Synthetic)",
+  "city_state": "Atlanta, GA",
+  "phone_synthetic": "(555) 0117-1493",
+  "allergies": [
+    {
+      "code": "RX10831",
+      "substance": "Sulfonamides",
+      "category": "drug",
+      "reaction": "Maculopapular rash",
+      "severity": "mild",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 129,
+    "bp_diastolic": 86,
+    "bp_unit": "mmHg",
+    "heart_rate": 69,
+    "temperature_c": 36.4,
+    "spo2_pct": 99,
+    "height_cm": 175,
+    "weight_kg": 72.1,
+    "bmi": 23.5,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 41,
+    "alcohol_use": "Occasional"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Lung Cancer",
+      "age_of_onset": 64
+    },
+    {
+      "relation": "Mother",
+      "condition": "Hypertension",
+      "age_of_onset": 58
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

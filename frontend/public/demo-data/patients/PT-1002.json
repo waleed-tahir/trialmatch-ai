@@ -1,0 +1,132 @@
+{
+  "patient_id": "PT-1002",
+  "name": "Marcus Vance",
+  "age": 61,
+  "gender": "Male",
+  "birth_date": "1965-09-22",
+  "persona": "clean_eligible_t2dm",
+  "conditions": [
+    {
+      "code": "E11",
+      "name": "Type 2 Diabetes Mellitus",
+      "diagnosed_date": "2017-03-08",
+      "status": "active"
+    },
+    {
+      "code": "I10",
+      "name": "Hypertension",
+      "diagnosed_date": "2018-05-01",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "code": "RX6809",
+      "name": "Metformin",
+      "start_date": "2018-02-01",
+      "end_date": null,
+      "dosage": "850mg BID",
+      "status": "active",
+      "frequency": "Twice daily with meals",
+      "route": "Oral",
+      "refills": 3
+    }
+  ],
+  "labs": [
+    {
+      "code": "4548-4",
+      "name": "HbA1c",
+      "value": 9.1,
+      "unit": "%",
+      "date": "2026-11-25",
+      "reference_range": "4.0 - 5.6 %",
+      "abnormal_flag": "HIGH"
+    },
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 64,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-11-25",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "2160-0",
+      "name": "Creatinine",
+      "value": 0.74,
+      "unit": "mg/dL",
+      "date": "2026-11-20",
+      "reference_range": "0.6 - 1.3 mg/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-840274",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Black or African American",
+  "insurance_type": "BlueCross PPO (Synthetic)",
+  "city_state": "Chicago, IL",
+  "phone_synthetic": "(555) 0102-1058",
+  "allergies": [
+    {
+      "code": "RX10831",
+      "substance": "Sulfonamides",
+      "category": "drug",
+      "reaction": "Maculopapular rash",
+      "severity": "mild",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 119,
+    "bp_diastolic": 74,
+    "bp_unit": "mmHg",
+    "heart_rate": 78,
+    "temperature_c": 36.7,
+    "spo2_pct": 96,
+    "height_cm": 183,
+    "weight_kg": 63.3,
+    "bmi": 18.9,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 13,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Mother",
+      "condition": "Type 2 Diabetes Mellitus",
+      "age_of_onset": 52
+    },
+    {
+      "relation": "Brother",
+      "condition": "Coronary Artery Disease",
+      "age_of_onset": 59
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

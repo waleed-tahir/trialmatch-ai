@@ -1,0 +1,117 @@
+{
+  "patient_id": "PT-1004",
+  "name": "David Chen",
+  "age": 67,
+  "gender": "Male",
+  "birth_date": "1959-02-14",
+  "persona": "conflict_heart_failure_t2dm",
+  "conditions": [
+    {
+      "code": "E11",
+      "name": "Type 2 Diabetes Mellitus",
+      "diagnosed_date": "2015-07-04",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "code": "RX6809",
+      "name": "Metformin",
+      "start_date": "2016-01-12",
+      "end_date": null,
+      "dosage": "1000mg BID",
+      "status": "active",
+      "frequency": "Twice daily with meals",
+      "route": "Oral",
+      "refills": 3
+    }
+  ],
+  "labs": [
+    {
+      "code": "4548-4",
+      "name": "HbA1c",
+      "value": 8.8,
+      "unit": "%",
+      "date": "2026-11-10",
+      "reference_range": "4.0 - 5.6 %",
+      "abnormal_flag": "HIGH"
+    },
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 58,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-11-10",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "LOW"
+    },
+    {
+      "code": "2160-0",
+      "name": "Creatinine",
+      "value": 0.84,
+      "unit": "mg/dL",
+      "date": "2026-11-20",
+      "reference_range": "0.6 - 1.3 mg/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-840548",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Asian",
+  "insurance_type": "UnitedHealth HMO (Synthetic)",
+  "city_state": "Seattle, WA",
+  "phone_synthetic": "(555) 0104-1116",
+  "allergies": [],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 135,
+    "bp_diastolic": 71,
+    "bp_unit": "mmHg",
+    "heart_rate": 69,
+    "temperature_c": 36.6,
+    "spo2_pct": 98,
+    "height_cm": 169,
+    "weight_kg": 102.2,
+    "bmi": 35.8,
+    "ecg_summary": "Sinus tachycardia, mild LVH pattern"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 18,
+    "alcohol_use": "None"
+  },
+  "family_history": [
+    {
+      "relation": "Mother",
+      "condition": "Type 2 Diabetes Mellitus",
+      "age_of_onset": 52
+    },
+    {
+      "relation": "Brother",
+      "condition": "Coronary Artery Disease",
+      "age_of_onset": 59
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

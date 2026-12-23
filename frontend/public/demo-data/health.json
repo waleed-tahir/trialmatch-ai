@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "deployment_mode": "sovereign",
+  "mode_label": "Static Demo Cache (Offline)",
+  "llm_provider": "mock",
+  "embedding_provider": "mock",
+  "data_backend": "static_cache",
+  "prompt_adapter": "default"
+}

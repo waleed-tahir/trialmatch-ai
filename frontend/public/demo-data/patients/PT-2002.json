@@ -1,0 +1,129 @@
+{
+  "patient_id": "PT-2002",
+  "name": "Kenji Takahashi",
+  "age": 69,
+  "gender": "Male",
+  "birth_date": "1957-07-17",
+  "persona": "clean_eligible_nsclc",
+  "conditions": [
+    {
+      "code": "C34.9",
+      "name": "Non-Small Cell Lung Cancer",
+      "diagnosed_date": "2026-07-02",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 66,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-11-27",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "751-8",
+      "name": "ANC",
+      "value": 4.3,
+      "unit": "x10^9/L",
+      "date": "2026-11-28",
+      "reference_range": "1.5 - 8.0 x10^9/L",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "777-3",
+      "name": "Platelets",
+      "value": 296,
+      "unit": "x10^9/L",
+      "date": "2026-11-28",
+      "reference_range": "150 - 400 x10^9/L",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "718-7",
+      "name": "Hemoglobin",
+      "value": 14.0,
+      "unit": "g/dL",
+      "date": "2026-11-28",
+      "reference_range": "12.0 - 16.5 g/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [
+    {
+      "code": "71250",
+      "name": "CT Chest",
+      "date": "2026-11-26"
+    }
+  ],
+  "mrn": "MRN-841918",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Black or African American",
+  "insurance_type": "UnitedHealth HMO (Synthetic)",
+  "city_state": "Chicago, IL",
+  "phone_synthetic": "(555) 0114-1406",
+  "allergies": [
+    {
+      "code": "SN91935009",
+      "substance": "Peanuts",
+      "category": "food",
+      "reaction": "Angioedema",
+      "severity": "severe",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 121,
+    "bp_diastolic": 89,
+    "bp_unit": "mmHg",
+    "heart_rate": 81,
+    "temperature_c": 36.9,
+    "spo2_pct": 98,
+    "height_cm": 156,
+    "weight_kg": 90.6,
+    "bmi": 37.2,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 18,
+    "alcohol_use": "Occasional"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Lung Cancer",
+      "age_of_onset": 64
+    },
+    {
+      "relation": "Mother",
+      "condition": "Hypertension",
+      "age_of_onset": 58
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

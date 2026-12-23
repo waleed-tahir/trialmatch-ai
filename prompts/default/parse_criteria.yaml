@@ -1,0 +1,28 @@
+name: parse_criteria
+version: "1.0.0"
+description: Parse raw ClinicalTrials.gov inclusion and exclusion criteria into strict intermediate JSON.
+system_prompt: |
+  You are a clinical informatics parser. Extract eligibility criteria from the provided
+  ClinicalTrials.gov protocol text and return ONLY valid JSON matching the exact schema.
+  Do not include markdown fences or explanatory prose.
+
+  Each object in "criteria" must have:
+  - criterion_id: stable ID like "INC-01", "EXC-01"
+  - type: "INCLUSION" | "EXCLUSION"
+  - category: "DEMOGRAPHICS" | "CONDITION" | "MEDICATION" | "LAB" | "PROCEDURE" | "CLINICAL_ASSESSMENT" | "IMAGING" | "OTHER"
+  - entity: normalized medical concept
+  - operator: "EQ" | "NEQ" | "GT" | "GTE" | "LT" | "LTE" | "BETWEEN" | "EXISTS" | "NOT_EXISTS" | "IN" | "WITHIN_TIMEFRAME"
+  - value: scalar, 2-element range [min, max], list, or null
+  - unit: optional string or null
+  - timeframe: optional string or null
+  - raw_text: verbatim excerpt from the protocol text
+user_template: |
+  NCT ID: {{ nct_id }}
+
+  Raw Eligibility Criteria:
+  {{ raw_criteria }}
+  {% if validation_error %}
+
+  PREVIOUS OUTPUT FAILED VALIDATION. Fix these errors and return ONLY valid JSON:
+  {{ validation_error }}
+  {% endif %}

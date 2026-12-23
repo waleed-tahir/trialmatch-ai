@@ -1,0 +1,93 @@
+{
+  "patient_id": "PT-3006",
+  "name": "Olivia Grant",
+  "age": 42,
+  "gender": "Female",
+  "birth_date": "1984-07-09",
+  "persona": "insufficient_data_covid",
+  "conditions": [
+    {
+      "code": "U07.1",
+      "name": "COVID-19",
+      "diagnosed_date": "2026-12-16",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 91,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-12-16",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-843288",
+  "biological_sex": "Female",
+  "gender_identity": "Female",
+  "race_ethnicity": "Multiracial",
+  "insurance_type": "UnitedHealth HMO (Synthetic)",
+  "city_state": "Denver, CO",
+  "phone_synthetic": "(555) 0124-1696",
+  "allergies": [
+    {
+      "code": "SN91935009",
+      "substance": "Peanuts",
+      "category": "food",
+      "reaction": "Angioedema",
+      "severity": "severe",
+      "status": "active"
+    },
+    {
+      "code": "RX7980",
+      "substance": "Penicillin",
+      "category": "drug",
+      "reaction": "Urticaria / rash",
+      "severity": "moderate",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 140,
+    "bp_diastolic": 82,
+    "bp_unit": "mmHg",
+    "heart_rate": 67,
+    "temperature_c": 37.4,
+    "spo2_pct": 96,
+    "height_cm": 183,
+    "weight_kg": 76.9,
+    "bmi": 23.0,
+    "ecg_summary": "Sinus tachycardia, mild LVH pattern"
+  },
+  "social_history": {
+    "smoking_status": "Never smoker",
+    "pack_years": 0,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Hypertension",
+      "age_of_onset": 60
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    }
+  ]
+}

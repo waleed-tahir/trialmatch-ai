@@ -1,0 +1,140 @@
+{
+  "patient_id": "PT-1012",
+  "name": "Thomas Becker",
+  "age": 50,
+  "gender": "Male",
+  "birth_date": "1976-10-09",
+  "persona": "ineligible_low_egfr_t2dm",
+  "conditions": [
+    {
+      "code": "E11",
+      "name": "Type 2 Diabetes Mellitus",
+      "diagnosed_date": "2018-06-11",
+      "status": "active"
+    },
+    {
+      "code": "N18",
+      "name": "Chronic Kidney Disease",
+      "diagnosed_date": "2024-03-04",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "code": "RX6809",
+      "name": "Metformin",
+      "start_date": "2018-07-01",
+      "end_date": null,
+      "dosage": "500mg QD",
+      "status": "active",
+      "frequency": "Twice daily with meals",
+      "route": "Oral",
+      "refills": 3
+    }
+  ],
+  "labs": [
+    {
+      "code": "4548-4",
+      "name": "HbA1c",
+      "value": 8.9,
+      "unit": "%",
+      "date": "2026-11-22",
+      "reference_range": "4.0 - 5.6 %",
+      "abnormal_flag": "HIGH"
+    },
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 34,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-11-22",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "LOW"
+    },
+    {
+      "code": "2160-0",
+      "name": "Creatinine",
+      "value": 0.97,
+      "unit": "mg/dL",
+      "date": "2026-11-20",
+      "reference_range": "0.6 - 1.3 mg/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-841644",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Multiracial",
+  "insurance_type": "BlueCross PPO (Synthetic)",
+  "city_state": "Denver, CO",
+  "phone_synthetic": "(555) 0112-1348",
+  "allergies": [
+    {
+      "code": "RX10831",
+      "substance": "Sulfonamides",
+      "category": "drug",
+      "reaction": "Maculopapular rash",
+      "severity": "mild",
+      "status": "active"
+    },
+    {
+      "code": "SN91935009",
+      "substance": "Peanuts",
+      "category": "food",
+      "reaction": "Angioedema",
+      "severity": "severe",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 139,
+    "bp_diastolic": 79,
+    "bp_unit": "mmHg",
+    "heart_rate": 78,
+    "temperature_c": 37.1,
+    "spo2_pct": 97,
+    "height_cm": 183,
+    "weight_kg": 99.7,
+    "bmi": 29.8,
+    "ecg_summary": "Sinus tachycardia, mild LVH pattern"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 13,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Mother",
+      "condition": "Type 2 Diabetes Mellitus",
+      "age_of_onset": 52
+    },
+    {
+      "relation": "Brother",
+      "condition": "Coronary Artery Disease",
+      "age_of_onset": 59
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

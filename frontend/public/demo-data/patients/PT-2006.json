@@ -1,0 +1,131 @@
+{
+  "patient_id": "PT-2006",
+  "name": "Martin Novak",
+  "age": 66,
+  "gender": "Male",
+  "birth_date": "1960-12-29",
+  "persona": "insufficient_data_nsclc",
+  "conditions": [
+    {
+      "code": "C34.9",
+      "name": "Non-Small Cell Lung Cancer",
+      "diagnosed_date": "2026-10-14",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [
+    {
+      "code": "33914-3",
+      "name": "eGFR",
+      "value": 71,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-11-28",
+      "reference_range": ">= 60 mL/min/1.73m2",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "751-8",
+      "name": "ANC",
+      "value": 2.4,
+      "unit": "x10^9/L",
+      "date": "2026-11-28",
+      "reference_range": "1.5 - 8.0 x10^9/L",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "777-3",
+      "name": "Platelets",
+      "value": 291,
+      "unit": "x10^9/L",
+      "date": "2026-11-28",
+      "reference_range": "150 - 400 x10^9/L",
+      "abnormal_flag": "NORMAL"
+    },
+    {
+      "code": "718-7",
+      "name": "Hemoglobin",
+      "value": 13.6,
+      "unit": "g/dL",
+      "date": "2026-11-28",
+      "reference_range": "12.0 - 16.5 g/dL",
+      "abnormal_flag": "NORMAL"
+    }
+  ],
+  "procedures": [],
+  "mrn": "MRN-842466",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Multiracial",
+  "insurance_type": "Aetna Commercial (Synthetic)",
+  "city_state": "Denver, CO",
+  "phone_synthetic": "(555) 0118-1522",
+  "allergies": [
+    {
+      "code": "RX5640",
+      "substance": "Ibuprofen (NSAID)",
+      "category": "drug",
+      "reaction": "GI upset / bronchospasm",
+      "severity": "moderate",
+      "status": "active"
+    },
+    {
+      "code": "SN300916003",
+      "substance": "Latex",
+      "category": "environmental",
+      "reaction": "Contact dermatitis",
+      "severity": "mild",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 124,
+    "bp_diastolic": 76,
+    "bp_unit": "mmHg",
+    "heart_rate": 91,
+    "temperature_c": 37.1,
+    "spo2_pct": 100,
+    "height_cm": 164,
+    "weight_kg": 89.7,
+    "bmi": 33.4,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Former smoker",
+    "pack_years": 39,
+    "alcohol_use": "Occasional"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Lung Cancer",
+      "age_of_onset": 64
+    },
+    {
+      "relation": "Mother",
+      "condition": "Hypertension",
+      "age_of_onset": 58
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "patient_id": "PT-3005",
+  "name": "Yusuf Demir",
+  "age": 73,
+  "gender": "Male",
+  "birth_date": "1953-04-25",
+  "persona": "structured_gap_fallback_covid",
+  "conditions": [
+    {
+      "code": "U07.1",
+      "name": "COVID-19",
+      "diagnosed_date": "2026-12-15",
+      "status": "active"
+    }
+  ],
+  "medications": [],
+  "labs": [],
+  "procedures": [],
+  "mrn": "MRN-843151",
+  "biological_sex": "Male",
+  "gender_identity": "Male",
+  "race_ethnicity": "Middle Eastern / North African",
+  "insurance_type": "Aetna Commercial (Synthetic)",
+  "city_state": "Atlanta, GA",
+  "phone_synthetic": "(555) 0123-1667",
+  "allergies": [
+    {
+      "code": "RX5640",
+      "substance": "Ibuprofen (NSAID)",
+      "category": "drug",
+      "reaction": "GI upset / bronchospasm",
+      "severity": "moderate",
+      "status": "active"
+    }
+  ],
+  "vitals": {
+    "date": "2026-12-01",
+    "bp_systolic": 144,
+    "bp_diastolic": 81,
+    "bp_unit": "mmHg",
+    "heart_rate": 76,
+    "temperature_c": 36.5,
+    "spo2_pct": 96,
+    "height_cm": 186,
+    "weight_kg": 72.2,
+    "bmi": 20.9,
+    "ecg_summary": "Normal sinus rhythm, QTc 422 ms"
+  },
+  "social_history": {
+    "smoking_status": "Never smoker",
+    "pack_years": 0,
+    "alcohol_use": "Social"
+  },
+  "family_history": [
+    {
+      "relation": "Father",
+      "condition": "Hypertension",
+      "age_of_onset": 60
+    }
+  ],
+  "immunizations": [
+    {
+      "cvx_code": "141",
+      "vaccine": "Influenza (IIV)",
+      "date": "2026-10-05",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "207",
+      "vaccine": "SARS-CoV-2 mRNA",
+      "date": "2025-11-12",
+      "status": "completed"
+    },
+    {
+      "cvx_code": "187",
+      "vaccine": "Zoster Recombinant (Shingrix)",
+      "date": "2024-05-19",
+      "status": "completed"
+    }
+  ]
+}
