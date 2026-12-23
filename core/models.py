@@ -5,7 +5,9 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any, Dict, List, Optional, Union
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, model_validator
+
+from core.operators import validate_operator_value
 
 
 class CriterionType(str, Enum):
@@ -51,6 +53,28 @@ class CriterionStatus(str, Enum):
     CONFLICT = "CONFLICT"
 
 
+class EvidenceState(str, Enum):
+    """Explicit epistemic distinction between absent, negative, positive, and contradictory evidence (TM-03)."""
+
+    POSITIVE = "POSITIVE"
+    NEGATIVE = "NEGATIVE"
+    ABSENT_UNDOCUMENTED = "ABSENT_UNDOCUMENTED"
+    INSUFFICIENT = "INSUFFICIENT"
+    CONTRADICTORY = "CONTRADICTORY"
+
+
+class EvidenceProvenance(BaseModel):
+    """Traceable origin metadata attached to every evidence-backed decision (TM-05)."""
+
+    source_system: str  # "neo4j" | "milvus_rag" | "in_memory_graph"
+    source_id: str      # e.g., "Condition:E11", "LabResult:4548-4", "DOC-1005-A"
+    record_date: Optional[str] = None
+    unit: Optional[str] = None
+    value_raw: Optional[Any] = None
+    excerpt: Optional[str] = None
+    retrieval_score: Optional[float] = None
+
+
 class ExecutionPath(str, Enum):
     COMBINED_QUERY = "COMBINED_QUERY"
     FALLBACK_PRESCREEN = "FALLBACK_PRESCREEN"
@@ -90,14 +114,10 @@ class Criterion(BaseModel):
     timeframe: Optional[str] = None
     raw_text: str = Field(..., min_length=1, description="Original excerpt from trial protocol.")
 
-    @field_validator("value")
-    @classmethod
-    def validate_between_value(cls, v: CriterionValue, info: Any) -> CriterionValue:
-        op = info.data.get("operator")
-        if op == CriterionOperator.BETWEEN:
-            if not isinstance(v, list) or len(v) != 2:
-                raise ValueError("BETWEEN operator requires a 2-element list [min, max].")
-        return v
+    @model_validator(mode="after")
+    def validate_operator_and_value(self) -> "Criterion":
+        validate_operator_value(self.operator, self.value, timeframe=self.timeframe)
+        return self
 
 
 class ParsedCriteriaPayload(BaseModel):
@@ -146,9 +166,11 @@ class DocumentChunk(BaseModel):
 class StructuredEvidence(BaseModel):
     source: str = "neo4j"
     status: CriterionStatus
+    evidence_state: EvidenceState = EvidenceState.INSUFFICIENT
     cypher_query: Optional[str] = None
     cypher_params: Dict[str, Any] = Field(default_factory=dict)
     observed_values: List[Any] = Field(default_factory=list)
+    provenance: List[EvidenceProvenance] = Field(default_factory=list)
     explanation: str = ""
 
 
@@ -165,10 +187,12 @@ class UnstructuredEvidence(BaseModel):
     source: str = "milvus_rag"
     serialized_nlp: str
     status: CriterionStatus
+    evidence_state: EvidenceState = EvidenceState.INSUFFICIENT
     confidence: float = Field(ge=0.0, le=1.0, default=0.0)
     reasoning: str = ""
     retrieved_chunks: List[DocumentChunk] = Field(default_factory=list)
     quoted_snippets: List[Dict[str, str]] = Field(default_factory=list)
+    provenance: List[EvidenceProvenance] = Field(default_factory=list)
 
 
 class ReconciledCriterion(BaseModel):
@@ -179,6 +203,8 @@ class ReconciledCriterion(BaseModel):
     raw_text: str
     routing_tag: RoutingTag
     escalated: bool = False
+    escalation_reason: Optional[str] = None
+    evidence_state: EvidenceState = EvidenceState.INSUFFICIENT
     status: CriterionStatus
     eligibility_impact: EligibilityImpact
     structured_evidence: Optional[StructuredEvidence] = None
@@ -217,6 +243,7 @@ class PipelineTrace(BaseModel):
     prescreen_cypher_query: Optional[str] = None
     prescreen_cypher_params: Dict[str, Any] = Field(default_factory=dict)
     escalated_criteria_ids: List[str] = Field(default_factory=list)
+    patient_escalations: List[Dict[str, str]] = Field(default_factory=list)
     shortlisted_patient_ids: List[str] = Field(default_factory=list)
     notes: List[str] = Field(default_factory=list)
 

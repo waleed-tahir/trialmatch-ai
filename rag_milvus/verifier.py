@@ -8,6 +8,8 @@ from typing import Optional
 
 from core.models import (
     CriterionStatus,
+    EvidenceProvenance,
+    EvidenceState,
     UnstructuredEvidence,
     UnstructuredVerification,
 )
@@ -81,11 +83,46 @@ class UnstructuredRAGVerifier:
                 quoted_snippets=[],
             )
 
+        ev_state = {
+            CriterionStatus.MATCH: EvidenceState.POSITIVE,
+            CriterionStatus.NO_MATCH: EvidenceState.NEGATIVE,
+            CriterionStatus.CONFLICT: EvidenceState.CONTRADICTORY,
+            CriterionStatus.INSUFFICIENT_DATA: EvidenceState.INSUFFICIENT,
+        }.get(parsed.status, EvidenceState.INSUFFICIENT)
+
+        chunk_by_doc = {c.doc_id: c for c in chunks}
+        provenance = []
+        for sn in parsed.quoted_snippets:
+            did = sn.get("doc_id", "")
+            matched_chunk = chunk_by_doc.get(did)
+            provenance.append(
+                EvidenceProvenance(
+                    source_system="milvus_rag",
+                    source_id=did or "unknown_doc",
+                    record_date=sn.get("doc_date") or (matched_chunk.doc_date if matched_chunk else None),
+                    excerpt=sn.get("excerpt", ""),
+                    retrieval_score=matched_chunk.score if matched_chunk else None,
+                )
+            )
+        if not provenance and chunks:
+            top = chunks[0]
+            provenance.append(
+                EvidenceProvenance(
+                    source_system="milvus_rag",
+                    source_id=top.doc_id,
+                    record_date=top.doc_date,
+                    excerpt=top.chunk_text[:220],
+                    retrieval_score=top.score,
+                )
+            )
+
         return UnstructuredEvidence(
             serialized_nlp=serialized_nlp,
             status=parsed.status,
+            evidence_state=ev_state,
             confidence=parsed.confidence,
             reasoning=parsed.reasoning,
             retrieved_chunks=chunks,
             quoted_snippets=parsed.quoted_snippets,
+            provenance=provenance,
         )

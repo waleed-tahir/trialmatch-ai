@@ -25,6 +25,7 @@ from core.models import (
     CriterionStatus,
     CriterionType,
     EligibilityImpact,
+    EvidenceState,
     ExecutionPath,
     OverallEligibility,
     PatientMatchResult,
@@ -195,7 +196,8 @@ class HybridMatchingEngine:
         profiles = self.graph.get_patient_profiles(shortlisted_ids)
         patient_results: List[PatientMatchResult] = []
 
-        # Stage 4 Step 3 & Stage 5: Evaluate & Reconcile per patient
+        # Stage 4 Step 3 & Stage 5: Evaluate & Reconcile per patient (TM-03, TM-04, TM-05)
+        patient_escalations: List[Dict[str, str]] = []
         for pid in shortlisted_ids:
             prof = profiles.get(pid, {"patient_id": pid, "name": pid, "age": 0, "gender": "Unknown"})
             reconciled_list: List[ReconciledCriterion] = []
@@ -204,34 +206,52 @@ class HybridMatchingEngine:
                 c = cc.criterion
                 structured_ev: Optional[StructuredEvidence] = None
                 unstructured_ev: Optional[UnstructuredEvidence] = None
+                pair_escalated = cc.escalated
+                pair_esc_reason = cc.escalation_reason
 
                 # Structured Neo4j evidence for BASE_PRESCREEN / STRUCTURED
                 if cc.routing_tag in {RoutingTag.BASE_PRESCREEN, RoutingTag.STRUCTURED}:
-                    st_status, obs, expl = self.graph.evaluate_structured_criterion_for_patient(pid, c)
+                    sev = self.graph.evaluate_structured_criterion_detailed(pid, c)
                     q_used, q_params = atomic_queries.get(
                         c.criterion_id, (cc.generated_cypher, cc.cypher_params)
                     )
                     structured_ev = StructuredEvidence(
-                        status=st_status,
+                        status=sev.status,
+                        evidence_state=sev.evidence_state,
                         cypher_query=q_used,
                         cypher_params=q_params or {},
-                        observed_values=obs,
-                        explanation=expl,
+                        observed_values=sev.observed_values,
+                        provenance=sev.provenance,
+                        explanation=sev.explanation,
                     )
 
-                # Determine whether to run patient-scoped Milvus RAG verification
+                # TM-04: Patient- and criterion-aware RAG escalation
+                is_missing_for_patient = structured_ev is not None and structured_ev.status == CriterionStatus.INSUFFICIENT_DATA
+                is_cross_check = c.entity.strip().lower() in CROSS_CHECK_ENTITIES
+
+                if is_missing_for_patient and not pair_escalated:
+                    pair_escalated = True
+                    pair_esc_reason = "PATIENT_RECORD_MISSING"
+                    patient_escalations.append(
+                        {"patient_id": pid, "criterion_id": c.criterion_id, "reason": pair_esc_reason}
+                    )
+                elif cc.escalated:
+                    patient_escalations.append(
+                        {"patient_id": pid, "criterion_id": c.criterion_id, "reason": "COHORT_ESCALATED"}
+                    )
+
                 needs_rag = (
                     cc.routing_tag == RoutingTag.UNSTRUCTURED
-                    or cc.escalated
-                    or (structured_ev is not None and structured_ev.status == CriterionStatus.INSUFFICIENT_DATA)
-                    or c.entity.strip().lower() in CROSS_CHECK_ENTITIES
+                    or pair_escalated
+                    or is_missing_for_patient
+                    or is_cross_check
                 )
 
                 if needs_rag:
                     nlp_stmt = cc.serialized_nlp or serialize_criterion_to_nlp(c)
                     unstructured_ev = self.rag.verify(patient_id=pid, serialized_nlp=nlp_stmt)
 
-                final_status, conflict_expl = self._reconcile(
+                final_status, ev_state, conflict_expl = self._reconcile(
                     c.entity, structured_ev, unstructured_ev
                 )
                 impact = _compute_impact(c.type, final_status)
@@ -244,7 +264,9 @@ class HybridMatchingEngine:
                         entity=c.entity,
                         raw_text=c.raw_text,
                         routing_tag=cc.routing_tag,
-                        escalated=cc.escalated,
+                        escalated=pair_escalated,
+                        escalation_reason=pair_esc_reason,
+                        evidence_state=ev_state,
                         status=final_status,
                         eligibility_impact=impact,
                         structured_evidence=structured_ev,
@@ -280,6 +302,7 @@ class HybridMatchingEngine:
                 )
             )
 
+        trace.patient_escalations = patient_escalations
         # Prioritize patients with conflicts first for physician review, then eligible
         priority = {
             OverallEligibility.NEEDS_REVIEW: 0,
@@ -302,27 +325,27 @@ class HybridMatchingEngine:
         entity: str,
         structured: Optional[StructuredEvidence],
         unstructured: Optional[UnstructuredEvidence],
-    ) -> Tuple[CriterionStatus, Optional[str]]:
-        """Stage 5 reconciliation resolving Neo4j vs. Milvus RAG evidence."""
+    ) -> Tuple[CriterionStatus, EvidenceState, Optional[str]]:
+        """Stage 5 reconciliation resolving Neo4j vs. Milvus RAG evidence (TM-03)."""
         if structured is None and unstructured is None:
-            return CriterionStatus.INSUFFICIENT_DATA, None
+            return CriterionStatus.INSUFFICIENT_DATA, EvidenceState.INSUFFICIENT, None
         if structured is None:
-            return unstructured.status, None  # type: ignore[union-attr]
+            return unstructured.status, unstructured.evidence_state, None  # type: ignore[union-attr]
         if unstructured is None:
-            return structured.status, None
+            return structured.status, structured.evidence_state, None
 
         s_st = structured.status
         u_st = unstructured.status
 
-        # Structured missing -> trust unstructured if it has evidence
-        if s_st == CriterionStatus.INSUFFICIENT_DATA:
-            return u_st, None
+        # TM-03: Absent/undocumented structured edge + concrete unstructured evidence = RECOVERED (not a contradiction!)
+        if s_st == CriterionStatus.INSUFFICIENT_DATA or structured.evidence_state == EvidenceState.ABSENT_UNDOCUMENTED:
+            return u_st, unstructured.evidence_state, None
 
         # Unstructured missing -> retain structured verdict
         if u_st == CriterionStatus.INSUFFICIENT_DATA:
-            return s_st, None
+            return s_st, structured.evidence_state, None
 
-        # Direct contradiction between Neo4j and clinical notes/imaging -> CONFLICT
+        # Direct contradiction between explicit structured evidence and unstructured clinical note/report -> CONFLICT
         if (s_st == CriterionStatus.MATCH and u_st == CriterionStatus.NO_MATCH) or (
             s_st == CriterionStatus.NO_MATCH and u_st == CriterionStatus.MATCH
         ):
@@ -336,6 +359,6 @@ class HybridMatchingEngine:
                 f"whereas unstructured clinical documentation{doc_hint} reports {u_st.value} "
                 f"({unstructured.reasoning})"
             )
-            return CriterionStatus.CONFLICT, explanation
+            return CriterionStatus.CONFLICT, EvidenceState.CONTRADICTORY, explanation
 
-        return s_st, None
+        return s_st, structured.evidence_state, None

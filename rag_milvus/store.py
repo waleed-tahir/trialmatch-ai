@@ -8,6 +8,7 @@ from typing import List, Optional, Tuple
 
 from core.config import Settings, get_settings
 from core.models import DocumentChunk
+from core.security import build_milvus_patient_filter, validate_patient_id
 from llm_providers.base import EmbeddingProvider
 
 
@@ -58,14 +59,13 @@ class InMemoryVectorStore(ClinicalVectorStore):
         query_text: str,
         top_k: int = 4,
     ) -> List[DocumentChunk]:
-        if not patient_id or not patient_id.strip():
-            raise ValueError("Mandatory patient_id scalar filter cannot be empty.")
+        safe_pid = validate_patient_id(patient_id)
 
         query_vec = self.embedder.embed_query(query_text)
         scored: List[Tuple[float, DocumentChunk]] = []
         for chunk, vec in self._records:
             # Mandatory strict patient isolation
-            if chunk.patient_id != patient_id:
+            if chunk.patient_id != safe_pid:
                 continue
             score = _cosine_similarity(query_vec, vec)
             scored.append((score, chunk))
@@ -88,8 +88,11 @@ class MilvusVectorStore(ClinicalVectorStore):
         self.embedder = embedder
         self.settings = settings or get_settings()
         self.collection_name = self.settings.milvus_collection
+        self._collection = None
 
     def _get_collection(self):
+        if self._collection is not None:
+            return self._collection
         from pymilvus import Collection, connections  # type: ignore
 
         connections.connect(
@@ -99,6 +102,7 @@ class MilvusVectorStore(ClinicalVectorStore):
         )
         col = Collection(self.collection_name)
         col.load()
+        self._collection = col
         return col
 
     def upsert_chunks(self, chunks: List[DocumentChunk]) -> int:
@@ -125,13 +129,9 @@ class MilvusVectorStore(ClinicalVectorStore):
         query_text: str,
         top_k: int = 4,
     ) -> List[DocumentChunk]:
-        if not patient_id or not patient_id.strip():
-            raise ValueError("Mandatory patient_id scalar filter cannot be empty.")
-
+        expr = build_milvus_patient_filter(patient_id)
         col = self._get_collection()
         query_vec = self.embedder.embed_query(query_text)
-        safe_pid = patient_id.replace('"', "")
-        expr = f'patient_id == "{safe_pid}"'
 
         results = col.search(
             data=[query_vec],
