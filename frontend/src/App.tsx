@@ -23,6 +23,7 @@ import { AdminEvalsLogs } from "./components/AdminEvalsLogs";
 import { PatientDetailsPage } from "./components/PatientDetailsPage";
 import { InterpretationStreamOverlay } from "./components/InterpretationStreamOverlay";
 import {
+  IS_GITHUB_PAGES,
   apiFetchDemoTrials,
   apiFetchHealth,
   apiFetchTrial,
@@ -368,6 +369,11 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-[1440px] px-6 py-5">
+        {IS_GITHUB_PAGES && (
+          <div className="mb-4 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-xs text-[#0369A1]">
+            <strong>Static Cached Demo Mode:</strong> Hosted on GitHub Pages using pre-computed synthetic JSON snapshots and embedded base64 PDFs — no live Neo4j, Milvus, or LLM executes in this browser demo. Run locally with Docker Compose for live hybrid execution.
+          </div>
+        )}
         {error && (
           <div className="mb-4 rounded-xl border border-[#FECACA] bg-[#FEE2E2] px-4 py-3 text-sm text-[#B91C1C]">
             {error}

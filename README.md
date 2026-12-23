@@ -1,7 +1,7 @@
 # TrialMatch Clinical
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0088CA?style=flat-square&logo=github)](https://waleed-tahir.github.io/trialmatch-ai/)
-[![Tests](https://img.shields.io/badge/Tests-15%20Unit%20%2B%201%20Docker%20E2E%20Passing-16A34A?style=flat-square)](#testing)
+[![Tests](https://img.shields.io/badge/Tests-81%20Unit%2FSec%2FEval%20%2B%201%20Docker%20E2E%20Passing-16A34A?style=flat-square)](#testing)
 [![Stack](https://img.shields.io/badge/Stack-Neo4j%205.18%20%7C%20Milvus%202.4%20%7C%20FastAPI%20%7C%20React-334155?style=flat-square)](#architecture)
 
 A clean-room, open-source **hybrid neuro-symbolic clinical trial patient matching engine** combining **Neo4j** structured knowledge graphs, **Milvus** patient-scoped RAG, deterministic schema classification, dual-mode **Cloud / Sovereign** LLM verification, and a **role-based clinical review UI**.
@@ -50,7 +50,7 @@ A clean-room, open-source **hybrid neuro-symbolic clinical trial patient matchin
 
 ```text
 trialmatch-ai/
-├── .github/workflows/   # Automated GitHub Pages build & deploy workflow
+├── .github/workflows/   # CI quality checks (ci.yml) + GitHub Pages deploy (deploy-pages.yml)
 ├── api/                 # FastAPI backend (/health, /trials, /interpret/stream, /match, /patients, /documents)
 ├── classifier/          # Declarative Neo4j Schema Registry + deterministic rule classifier
 ├── core/                # Pydantic v2 intermediate JSON models & sovereign-guarded config
@@ -72,6 +72,23 @@ trialmatch-ai/
 ```
 
 ---
+
+## Architecture & Engineering Documentation
+
+- **System Overview:** [docs/architecture/system-overview.md](docs/architecture/system-overview.md) · [Component Architecture](docs/architecture/component-architecture.md) · [Data Flow](docs/architecture/data-flow.md)
+- **Architecture Decision Records (ADRs):**
+  [ADR-001 Hybrid AI](docs/decisions/ADR-001-hybrid-ai-architecture.md) · [ADR-002 Neo4j](docs/decisions/ADR-002-graph-database.md) · [ADR-003 Milvus](docs/decisions/ADR-003-vector-retrieval.md) · [ADR-004 Reconciliation](docs/decisions/ADR-004-evidence-reconciliation.md) · [ADR-005 Sovereign LLM](docs/decisions/ADR-005-dual-mode-sovereign-llm.md)
+- **Evaluation & Benchmarks:** [Dataset Description](docs/evaluation/dataset-description.md) · [Methodology & Confidence Note](docs/evaluation/methodology.md) · [Benchmark Results (`accuracy=87.5%`, `macro_f1=0.858`)](docs/evaluation/benchmark-results.md)
+- **Security & Trust Boundaries:** [Threat Model](docs/security/threat-model.md) · [Patient Data Isolation](docs/security/data-isolation.md)
+- **Limitations & Enterprise Roadmap:** [docs/limitations.md](docs/limitations.md)
+
+## Public Demo vs. Live Local Execution
+
+| Mode | What Runs Live | What Uses Cached Snapshots |
+| --- | --- | --- |
+| **GitHub Pages (`IS_GITHUB_PAGES`)** | Full React UI, criteria editing, filtering, CSV export, inline `<canvas>` PDF rendering | Trial metadata, matching results, EHR profiles, base64 PDFs (`frontend/public/demo-data/`). **No live Neo4j, Milvus, or LLM executes on GitHub Pages.** |
+| **Local In-Memory (`DATA_BACKEND=memory`)** | FastAPI backend, real criteria parsing/classification, Option-B fallback, quote verification, demo RBAC | In-memory graph & vector store (zero Docker required). |
+| **Full Docker Stack (`DATA_BACKEND=docker`)** | Everything above **plus** live **Neo4j 5.18 (APOC)** Cypher queries and **Milvus Standalone 2.4.15** HNSW vector search | Local/mock or configured Cloud/Sovereign LLM provider. |
 
 ## Quickstart
 
@@ -111,7 +128,7 @@ cd frontend && npm run build
 ## Testing
 
 ```bash
-# Run 15 unit tests (no Docker required)
+# Run 81 unit, security, conformance & evaluation tests (no Docker required)
 pytest
 
 # Run end-to-end Docker integration test against live Neo4j + Milvus
