@@ -24,6 +24,7 @@ from core.models import (
     ClassifiedCriterion,
     CriterionStatus,
     CriterionType,
+    DecisionTraceStep,
     EligibilityImpact,
     EvidenceState,
     ExecutionPath,
@@ -256,6 +257,46 @@ class HybridMatchingEngine:
                 )
                 impact = _compute_impact(c.type, final_status)
 
+                # TM-11: End-to-end per-(patient_id, criterion_id) decision trace
+                d_trace: List[DecisionTraceStep] = [
+                    DecisionTraceStep(
+                        stage="classifier",
+                        decision=cc.routing_tag.value,
+                        detail=cc.routing_reason,
+                    )
+                ]
+                if structured_ev is not None:
+                    d_trace.append(
+                        DecisionTraceStep(
+                            stage="structured_graph",
+                            decision=structured_ev.status.value,
+                            detail=f"{structured_ev.evidence_state.value}: {structured_ev.explanation}",
+                        )
+                    )
+                if pair_escalated:
+                    d_trace.append(
+                        DecisionTraceStep(
+                            stage="escalation",
+                            decision="ESCALATED_TO_RAG",
+                            detail=pair_esc_reason or "Unspecified",
+                        )
+                    )
+                if unstructured_ev is not None:
+                    d_trace.append(
+                        DecisionTraceStep(
+                            stage="milvus_rag",
+                            decision=f"{unstructured_ev.status.value} ({unstructured_ev.verification_status.value})",
+                            detail=f"{len(unstructured_ev.retrieved_chunks)} chunk(s) retrieved; {unstructured_ev.reasoning}",
+                        )
+                    )
+                d_trace.append(
+                    DecisionTraceStep(
+                        stage="reconciliation",
+                        decision=final_status.value,
+                        detail=conflict_expl or f"impact={impact.value}",
+                    )
+                )
+
                 reconciled_list.append(
                     ReconciledCriterion(
                         criterion_id=c.criterion_id,
@@ -272,6 +313,7 @@ class HybridMatchingEngine:
                         structured_evidence=structured_ev,
                         unstructured_evidence=unstructured_ev,
                         conflict_explanation=conflict_expl,
+                        decision_trace=d_trace,
                     )
                 )
 

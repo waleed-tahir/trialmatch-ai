@@ -1,0 +1,30 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "Independently labelled synthetic ground-truth outcomes for reproducible evaluation of TrialMatch Clinical.",
+  "labels": [
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "Age", "expected_status": "MATCH", "case_type": "positive", "rationale": "Age 54 within [18, 75]."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "Type 2 Diabetes Mellitus", "expected_status": "MATCH", "case_type": "positive", "rationale": "Active ICD-10 E11 in Neo4j."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "HbA1c", "expected_status": "MATCH", "case_type": "positive", "rationale": "Structured HbA1c 8.4% within [7.5, 10.5]."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "eGFR", "expected_status": "MATCH", "case_type": "positive", "rationale": "Structured eGFR 72 >= 45."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "Metformin", "expected_status": "MATCH", "case_type": "positive", "rationale": "Active Metformin 1000mg BID."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "ECOG Performance Status", "expected_status": "MATCH", "case_type": "positive", "rationale": "Note documents ECOG 0."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "Heart Failure", "expected_status": "NO_MATCH", "case_type": "negative", "rationale": "Note explicitly denies heart failure."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1001", "entity": "Proliferative Diabetic Retinopathy", "expected_status": "NO_MATCH", "case_type": "negative", "rationale": "Note explicitly denies diabetic retinopathy."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1002", "entity": "HbA1c", "expected_status": "MATCH", "case_type": "positive", "rationale": "HbA1c 9.1% within [7.5, 10.5]."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1003", "entity": "HbA1c", "expected_status": "MATCH", "case_type": "positive", "rationale": "HbA1c 7.9% within [7.5, 10.5]."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1004", "entity": "Heart Failure", "expected_status": "MATCH", "case_type": "recovered_exclusion", "rationale": "Absent in structured graph; recovered via discharge summary (NYHA Class III acute decompensated HF)."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1005", "entity": "HbA1c", "expected_status": "CONFLICT", "case_type": "contradictory", "rationale": "Structured Neo4j HbA1c=8.2% (MATCH) directly contradicts newer lab report HbA1c=11.4% (NO_MATCH)."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1006", "entity": "HbA1c", "expected_status": "MATCH", "case_type": "missing_structured_recovered", "rationale": "Missing in Neo4j; recovered via external lab report (HbA1c 8.7%)."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1007", "entity": "Pregnancy", "expected_status": "MATCH", "case_type": "positive_exclusion", "rationale": "Active Z33.1 Pregnancy in Neo4j."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1008", "entity": "Proliferative Diabetic Retinopathy", "expected_status": "MATCH", "case_type": "positive_exclusion", "rationale": "Ophthalmology note documents active proliferative diabetic retinopathy."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1009", "entity": "ECOG Performance Status", "expected_status": "INSUFFICIENT_DATA", "case_type": "missing_both", "rationale": "No ECOG score in structured graph or clinical note."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1009", "entity": "Proliferative Diabetic Retinopathy", "expected_status": "INSUFFICIENT_DATA", "case_type": "missing_both", "rationale": "No retinal exam documented in either source."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1010", "entity": "Heart Failure", "expected_status": "CONFLICT", "case_type": "contradictory", "rationale": "Neo4j lists active I50 Heart Failure (MATCH), while cardiology note denies history of heart failure (NO_MATCH)."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1011", "entity": "HbA1c", "expected_status": "NO_MATCH", "case_type": "negative", "rationale": "HbA1c 6.4% is below 7.5%."},
+    {"trial_id": "NCT05123456", "patient_id": "PT-1012", "entity": "eGFR", "expected_status": "NO_MATCH", "case_type": "negative", "rationale": "eGFR 34 is below 45."},
+    {"trial_id": "NCT06009876", "patient_id": "PT-2001", "entity": "Measurable Target Lesion on CT", "expected_status": "MATCH", "case_type": "positive", "rationale": "Chest CT documents 3.2 cm RECIST-measurable lesion."},
+    {"trial_id": "NCT06009876", "patient_id": "PT-2001", "entity": "Brain Metastases", "expected_status": "NO_MATCH", "case_type": "negative", "rationale": "Brain MRI explicitly rules out brain metastases."},
+    {"trial_id": "NCT06009876", "patient_id": "PT-2003", "entity": "Brain Metastases", "expected_status": "MATCH", "case_type": "positive_exclusion", "rationale": "Brain MRI documents active parietal lobe metastases."},
+    {"trial_id": "NCT06009876", "patient_id": "PT-2004", "entity": "Pembrolizumab", "expected_status": "MATCH", "case_type": "positive_exclusion", "rationale": "Prior Pembrolizumab recorded in Neo4j."}
+  ]
+}

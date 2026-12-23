@@ -5,13 +5,17 @@ from __future__ import annotations
 import json
 import re
 import time
+import uuid
 from pathlib import Path
 from typing import Iterator, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
+
+from core.security import InvalidIdentifierError, validate_doc_id, validate_nct_id, validate_patient_id
 
 from classifier.rule_classifier import RuleBasedCriteriaClassifier
 from core.config import get_settings
@@ -95,6 +99,103 @@ def get_engine() -> HybridMatchingEngine:
     return _ENGINE
 
 
+class ErrorEnvelope(BaseModel):
+    error_code: str
+    message: str
+    detail: Optional[str] = None
+    request_id: str
+
+
+def _error_response(status_code: int, code: str, message: str, detail: Optional[str] = None) -> JSONResponse:
+    rid = str(uuid.uuid4())[:8]
+    return JSONResponse(
+        status_code=status_code,
+        content=ErrorEnvelope(error_code=code, message=message, detail=detail, request_id=rid).model_dump(),
+    )
+
+
+@app.exception_handler(HTTPException)
+async def handle_http_exception(_: Request, exc: HTTPException) -> JSONResponse:
+    return _error_response(exc.status_code, f"HTTP_{exc.status_code}", str(exc.detail))
+
+
+@app.exception_handler(InvalidIdentifierError)
+async def handle_invalid_id(_: Request, exc: InvalidIdentifierError) -> JSONResponse:
+    return _error_response(400, "INVALID_IDENTIFIER", str(exc))
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    return _error_response(422, "VALIDATION_ERROR", "Invalid request payload.", str(exc))
+
+
+def require_admin_role(x_demo_role: str = Header(default="doctor", alias="X-Demo-Role")) -> str:
+    """Portfolio demo server-side RBAC guard (TM-15 — NOT production OIDC/SSO)."""
+    role = x_demo_role.strip().lower()
+    if role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Admin role required (set header X-Demo-Role: admin). Portfolio demo RBAC enforced server-side.",
+        )
+    return role
+
+
+@app.get("/api/health/live")
+def health_live() -> dict:
+    """Process liveness probe (TM-14)."""
+    return {"status": "alive"}
+
+
+@app.get("/api/health/ready")
+def health_ready() -> JSONResponse:
+    """Dependency readiness probe verifying Neo4j/Milvus when DATA_BACKEND=docker (TM-14)."""
+    checks = {"data_backend": settings.data_backend, "neo4j": "not_required", "milvus": "not_required"}
+    if settings.data_backend == "docker":
+        try:
+            adapter = Neo4jGraphAdapter(settings=settings)
+            adapter.get_patient_profiles(["PT-1001"])
+            adapter.close()
+            checks["neo4j"] = "ready"
+        except Exception as exc:
+            checks["neo4j"] = f"error: {exc}"
+            return _error_response(503, "DEPENDENCY_UNAVAILABLE", "Neo4j is not ready.", str(exc))
+        try:
+            from pymilvus import connections, utility  # type: ignore
+
+            connections.connect(alias="ready_check", host=settings.milvus_host, port=str(settings.milvus_port))
+            _ = utility.list_collections(using="ready_check")
+            connections.disconnect("ready_check")
+            checks["milvus"] = "ready"
+        except Exception as exc:
+            checks["milvus"] = f"error: {exc}"
+            return _error_response(503, "DEPENDENCY_UNAVAILABLE", "Milvus is not ready.", str(exc))
+    return JSONResponse(status_code=200, content={"status": "ready", "checks": checks})
+
+
+@app.get("/api/admin/config")
+def get_admin_config(_: str = Depends(require_admin_role)) -> dict:
+    """Protected admin-only runtime configuration summary (TM-15)."""
+    return {
+        "deployment_mode": settings.deployment_mode.value,
+        "llm_provider": settings.llm_provider,
+        "embedding_provider": settings.embedding_provider,
+        "data_backend": settings.data_backend,
+        "prompt_adapter": settings.prompt_adapter,
+        "milvus_collection": settings.milvus_collection,
+        "milvus_top_k": settings.milvus_top_k,
+        "rbac_note": "Portfolio demo server-side RBAC via X-Demo-Role header (not production OIDC/SSO).",
+    }
+
+
+@app.get("/api/admin/evaluations")
+def get_admin_evaluations(_: str = Depends(require_admin_role)) -> dict:
+    """Protected admin-only computed benchmark evaluation results (TM-09, TM-15)."""
+    eval_path = Path(__file__).resolve().parent.parent / "frontend" / "public" / "demo-data" / "eval_results.json"
+    if not eval_path.exists():
+        raise HTTPException(status_code=404, detail="Evaluation results not found. Run scripts/run_evaluation.py.")
+    return json.loads(eval_path.read_text(encoding="utf-8"))
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {
@@ -115,8 +216,9 @@ def get_demo_trials() -> List[TrialMetadata]:
 
 @app.get("/api/trials/{nct_id}", response_model=TrialMetadata)
 def get_trial(nct_id: str, prefer_mock: bool = False) -> TrialMetadata:
+    safe_nct = validate_nct_id(nct_id)
     try:
-        return _TRIAL_CLIENT.fetch_trial(nct_id, prefer_mock=prefer_mock)
+        return _TRIAL_CLIENT.fetch_trial(safe_nct, prefer_mock=prefer_mock)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
@@ -126,31 +228,29 @@ def get_trial(nct_id: str, prefer_mock: bool = False) -> TrialMetadata:
 @app.get("/api/patients/{patient_id}/profile")
 def get_patient_profile(patient_id: str) -> dict:
     """Return the full enriched FHIR-aligned synthetic EHR profile for a patient."""
-    import json
-
+    safe_pid = validate_patient_id(patient_id)
     patients_path = Path(__file__).resolve().parent.parent / "data" / "generated" / "patients.json"
     if patients_path.exists():
         patients = json.loads(patients_path.read_text(encoding="utf-8"))
     else:
         patients, _ = build_synthetic_dataset(seed=42)
     for p in patients:
-        if p.get("patient_id") == patient_id:
+        if p.get("patient_id") == safe_pid:
             return p
-    raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    raise HTTPException(status_code=404, detail=f"Patient '{safe_pid}' not found.")
 
 
 @app.get("/api/documents/{doc_id}/pdf")
 def get_document_pdf(doc_id: str) -> FileResponse:
     """Serve a generated synthetic clinical PDF report safely by document ID."""
-    if not re.match(r"^DOC-[A-Z0-9-]+$", doc_id, flags=re.IGNORECASE):
-        raise HTTPException(status_code=400, detail="Invalid document ID format.")
-    pdf_path = Path(__file__).resolve().parent.parent / "data" / "generated" / "pdfs" / f"{doc_id}.pdf"
+    safe_doc = validate_doc_id(doc_id)
+    pdf_path = Path(__file__).resolve().parent.parent / "data" / "generated" / "pdfs" / f"{safe_doc}.pdf"
     if not pdf_path.exists():
-        raise HTTPException(status_code=404, detail=f"PDF report not found for {doc_id}.")
+        raise HTTPException(status_code=404, detail=f"PDF report not found for {safe_doc}.")
     return FileResponse(
         path=str(pdf_path),
         media_type="application/pdf",
-        headers={"Content-Disposition": f'inline; filename="{doc_id}.pdf"'},
+        headers={"Content-Disposition": f'inline; filename="{safe_doc}.pdf"'},
     )
 
 
@@ -159,15 +259,14 @@ def get_document_content(doc_id: str) -> dict:
     """Return a synthetic clinical PDF as base64 inside JSON so download managers do not intercept inline viewing."""
     import base64
 
-    if not re.match(r"^DOC-[A-Z0-9-]+$", doc_id, flags=re.IGNORECASE):
-        raise HTTPException(status_code=400, detail="Invalid document ID format.")
-    pdf_path = Path(__file__).resolve().parent.parent / "data" / "generated" / "pdfs" / f"{doc_id}.pdf"
+    safe_doc = validate_doc_id(doc_id)
+    pdf_path = Path(__file__).resolve().parent.parent / "data" / "generated" / "pdfs" / f"{safe_doc}.pdf"
     if not pdf_path.exists():
-        raise HTTPException(status_code=404, detail=f"PDF report not found for {doc_id}.")
+        raise HTTPException(status_code=404, detail=f"PDF report not found for {safe_doc}.")
     raw_bytes = pdf_path.read_bytes()
     return {
-        "doc_id": doc_id,
-        "filename": f"{doc_id}.pdf",
+        "doc_id": safe_doc,
+        "filename": f"{safe_doc}.pdf",
         "size_bytes": len(raw_bytes),
         "pdf_base64": base64.b64encode(raw_bytes).decode("ascii"),
     }

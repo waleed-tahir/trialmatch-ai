@@ -178,9 +178,28 @@ class UnstructuredVerification(BaseModel):
     """LLM verification result over patient-scoped Milvus RAG chunks."""
 
     status: CriterionStatus
-    confidence: float = Field(ge=0.0, le=1.0, default=0.0)
+    confidence: float = Field(
+        ge=0.0,
+        le=1.0,
+        default=0.0,
+        description="Uncalibrated heuristic evidence-strength score, NOT a statistical probability (TM-10).",
+    )
     reasoning: str
     quoted_snippets: List[Dict[str, str]] = Field(default_factory=list)
+
+
+class ExplanationVerificationStatus(str, Enum):
+    VERIFIED = "VERIFIED"
+    PARTIAL = "PARTIAL"
+    UNVERIFIED = "UNVERIFIED"
+
+
+class DecisionTraceStep(BaseModel):
+    """Single stage entry in per-(patient_id, criterion_id) end-to-end decision trace (TM-11)."""
+
+    stage: str
+    decision: str
+    detail: str = ""
 
 
 class UnstructuredEvidence(BaseModel):
@@ -188,8 +207,15 @@ class UnstructuredEvidence(BaseModel):
     serialized_nlp: str
     status: CriterionStatus
     evidence_state: EvidenceState = EvidenceState.INSUFFICIENT
-    confidence: float = Field(ge=0.0, le=1.0, default=0.0)
+    confidence: float = Field(
+        ge=0.0,
+        le=1.0,
+        default=0.0,
+        description="Uncalibrated heuristic evidence-strength score, NOT a statistical probability (TM-10).",
+    )
     reasoning: str = ""
+    verification_status: ExplanationVerificationStatus = ExplanationVerificationStatus.UNVERIFIED
+    unverified_quotes: List[str] = Field(default_factory=list)
     retrieved_chunks: List[DocumentChunk] = Field(default_factory=list)
     quoted_snippets: List[Dict[str, str]] = Field(default_factory=list)
     provenance: List[EvidenceProvenance] = Field(default_factory=list)
@@ -210,6 +236,7 @@ class ReconciledCriterion(BaseModel):
     structured_evidence: Optional[StructuredEvidence] = None
     unstructured_evidence: Optional[UnstructuredEvidence] = None
     conflict_explanation: Optional[str] = None
+    decision_trace: List[DecisionTraceStep] = Field(default_factory=list)
 
 
 class PatientMatchResult(BaseModel):
